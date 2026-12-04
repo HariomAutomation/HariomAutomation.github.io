@@ -19,7 +19,7 @@
           <small>QA Automation Engineer • Playwright &amp; AI QA</small>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary Navigation">
+      <nav id="primary-nav" class="nav" aria-label="Primary Navigation">
         <a href="#projects">Projects</a>
         <a href="#qa-artifacts">Artifacts</a>
         <a href="#skills">Stack</a>
@@ -35,6 +35,9 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Resume PDF
         </a>
+        <button id="mobile-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -56,7 +59,7 @@
           </h1>
 
           <p class="hero-lead">
-            Hi, I’m <strong>Hariom Prajapati</strong> (<strong>5+ yrs Software QA</strong>, <strong>6.5+ yrs total IT</strong>). I architect scalable <strong>TypeScript POM frameworks</strong>, deploy <strong>live Playwright HTML reports</strong> via <strong>GitHub Actions</strong>, and validate <strong>REST APIs, SQL &amp; RAG/LLM systems</strong>.
+            Hi, I’m <strong>Hariom Prajapati</strong> (<strong>5+ yrs Software QA</strong>, <strong>6.5+ yrs total IT</strong>). I architect scalable <strong>TypeScript POM frameworks</strong>, deploy <strong>live Playwright HTML reports</strong> via <strong>GitHub Actions</strong>, and validate <strong>REST APIs, SQL &amp; RAG / LLM / Agentic AI systems</strong>.
           </p>
 
           <div class="cta-row">
@@ -93,8 +96,8 @@
 
           <div class="runner-progress-wrap">
             <div class="runner-progress-meta">
-              <span id="runner-status-text">All 24 checks passed on Chromium &amp; API</span>
-              <strong id="runner-score">24 / 24</strong>
+              <span id="runner-status-text">All 25 checks passed on Chromium &amp; API</span>
+              <strong id="runner-score">25 / 25</strong>
             </div>
             <div class="progress-track">
               <div id="runner-progress-bar" class="progress-fill" style="width: 100%;"></div>
@@ -118,10 +121,10 @@
                 <span class="suite-tag api">API + UTIL</span>
                 <div>
                   <strong>car-rental-api + qa-toolkit</strong>
-                  <small>APIRequestContext, 409/400, Boundaries</small>
+                  <small>Token Chaining, 401/409/400, Boundaries</small>
                 </div>
               </div>
-              <span class="suite-pill pass" id="suite-badge-api">7 Passed</span>
+              <span class="suite-pill pass" id="suite-badge-api">8 Passed</span>
             </div>
 
             <div class="suite-row" data-suite="ai">
@@ -137,7 +140,7 @@
           </div>
 
           <div class="runner-footer">
-            <span>Duration: <strong>4.1s</strong> (4 workers)</span>
+            <span>Duration: <strong>5.4s</strong> (4 workers)</span>
             <div class="runner-links">
               <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Open Live Report ↗</a>
               <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions" target="_blank" rel="noopener noreferrer">CI Runs ↗</a>
@@ -183,7 +186,7 @@
         <article class="case-card featured-case">
           <div class="case-top">
             <span class="domain-tag mobility">1. E2E Framework • Mobility</span>
-            <span class="impact-chip success">24/24 Passing • Live Report</span>
+            <span class="impact-chip success">25/25 Passing • Live Report</span>
           </div>
           <h3>Playwright TS E2E Automation &amp; Car Rental Suite</h3>
           <dl class="case-study-dl">
@@ -217,7 +220,7 @@
             </div>
             <div>
               <dt>Architecture</dt>
-              <dd>Implemented Playwright <code>APIRequestContext</code> schema contracts, state persistence checks, negative boundary assertions, and RAG citation faithfulness + guardrail evals. Applied across <strong>Federal Bank Letter of Credit (LC)</strong> &amp; <strong>DriveNow Car Rental</strong> APIs.</dd>
+              <dd>Implemented Playwright <code>APIRequestContext</code> schema contracts, Bearer token chaining (<code>/api/auth/token</code> → <code>DELETE</code>), state persistence checks, negative boundary assertions (<code>401</code>/<code>409</code>/<code>400</code>), and RAG citation faithfulness + guardrail evals. Applied across <strong>Federal Bank Letter of Credit (LC)</strong> &amp; <strong>DriveNow Car Rental</strong> APIs.</dd>
             </div>
           </dl>
           <div class="tech-pills"><span>APIRequestContext</span><span>Postman</span><span>SQL Integrity</span><span>RAG Evals</span><span>Guardrails</span></div>
@@ -249,6 +252,7 @@
             <a class="link-pill" href="#qa-artifacts">Read Artifacts Below ↓</a>
             <a href="artifacts/test-plan.md" download="Hariom_Sprint_Test_Plan.md">Test Plan (.md) ↓</a>
             <a href="artifacts/bug-report.md" download="Hariom_BUG-204_Report.md">Bug Report (.md) ↓</a>
+            <a href="artifacts/edge-case-matrix.md" download="Hariom_Edge_Case_Matrix.md">Edge-Case Matrix (.md) ↓</a>
           </div>
         </article>
 
@@ -444,7 +448,7 @@
 │       └── qaToolkit.ts / Cli.ts     # Generator &amp; CLI summary
 └── tests/
     ├── ui/car-rental-e2e.spec.ts     # 7 UI E2E &amp; 390px specs
-    ├── api/                          # 7 API &amp; qaToolkit specs
+    ├── api/                          # 8 API, token-auth &amp; toolkit specs
     └── ai-eval/rag-evaluation.spec.ts # 10 RAG &amp; guardrail specs</code></pre>
         </div>
 
@@ -602,6 +606,7 @@
           </select>
 
           <button type="submit" class="btn btn-primary btn-full">Compose Interview Email ↗</button>
+          <div id="invite-status" class="invite-status" aria-live="polite" hidden></div>
         </form>
       </div>
     </section>
