@@ -279,7 +279,7 @@ if (inviteForm) {
     const mode = document.getElementById('recruiter-mode').value;
     const subject = encodeURIComponent(`Interview Opportunity: ${role} (${company})`);
     const body = encodeURIComponent(
-      `Hi Hariom,\n\nWe reviewed your QA Automation / SDET portfolio and would like to schedule an interview for ${role} (${mode}) at ${company}.\n\nPlease share your availability.\n\nBest regards,\n${company}`
+      `Hi Hariom,\n\nWe reviewed your QA Automation portfolio and would like to schedule an interview for ${role} (${mode}) at ${company}.\n\nPlease share your availability.\n\nBest regards,\n${company}`
     );
     window.location.href = `mailto:hariompra28@gmail.com?subject=${subject}&body=${body}`;
   });

@@ -1,4 +1,4 @@
-# Hariom Prajapati — QA Automation / SDET Portfolio
+# Hariom Prajapati — QA Automation Portfolio
 
 Static portfolio web app showcasing Playwright (TypeScript), REST API, SQL, CI/CD, and LLM/RAG/Agentic AI QA projects.
 
