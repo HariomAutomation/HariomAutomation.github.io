@@ -105,6 +105,11 @@ function resetAndRunSuite() {
 
   if (!progressBar || !statusText || !scoreLabel || !uiBadge || !apiBadge || !aiBadge) return;
 
+  if (runSuiteBtn) {
+    runSuiteBtn.disabled = true;
+    runSuiteBtn.textContent = 'Running...';
+  }
+
   progressBar.style.width = '12%';
   statusText.textContent = 'Running UI E2E POM checks...';
   scoreLabel.textContent = '0 / 25';
@@ -141,6 +146,10 @@ function resetAndRunSuite() {
       progressBar.style.width = '100%';
       statusText.textContent = 'All 25 checks passed on Chromium & API';
       scoreLabel.textContent = '25 / 25';
+      if (runSuiteBtn) {
+        runSuiteBtn.disabled = false;
+        runSuiteBtn.textContent = '▶ Replay Suite';
+      }
     }, 1050)
   );
 }
@@ -630,7 +639,7 @@ if (inviteForm) {
       inviteStatus.replaceChildren();
 
       const msg = document.createElement('div');
-      msg.textContent = `Draft ready for ${company}. Opening your email client—or copy the invite below:`;
+      msg.textContent = `Draft ready for ${company} (${role} • ${mode}). Opening your email client—or copy the invite below:`;
       inviteStatus.appendChild(msg);
 
       const actions = document.createElement('div');

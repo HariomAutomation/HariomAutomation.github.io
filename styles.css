@@ -399,8 +399,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: background 0.15s ease;
 }
 
-.btn-run:hover {
+.btn-run:hover:not(:disabled) {
   background: var(--indigo);
+}
+
+.btn-run:disabled {
+  background: var(--subtle);
+  cursor: not-allowed;
+  opacity: 0.78;
 }
 
 .runner-progress-wrap {
