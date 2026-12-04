@@ -33,6 +33,26 @@ async function copyTextWithFallback(text) {
   return ok;
 }
 
+function attachCopyFeedback(
+  btn,
+  getText,
+  defaultLabel,
+  successLabel = 'Copied!',
+  errorLabel = 'Copy Failed'
+) {
+  if (!btn) return;
+  let resetTimerId = null;
+  btn.addEventListener('click', async () => {
+    const ok = await copyTextWithFallback(getText());
+    btn.textContent = ok ? successLabel : errorLabel;
+    if (resetTimerId) clearTimeout(resetTimerId);
+    resetTimerId = setTimeout(() => {
+      btn.textContent = defaultLabel;
+      resetTimerId = null;
+    }, 1500);
+  });
+}
+
 // Responsive Navigation Drawer
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const primaryNav = document.getElementById('primary-nav');
@@ -50,6 +70,17 @@ if (mobileMenuBtn && primaryNav) {
 
   primaryNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      primaryNav.classList.contains('open') &&
+      e.target instanceof Node &&
+      !primaryNav.contains(e.target) &&
+      !mobileMenuBtn.contains(e.target)
+    ) {
+      closeMenu();
+    }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -313,18 +344,14 @@ Object.keys(QA_ARTIFACTS).forEach((key) => {
   preloadArtifactMarkdown(key);
 });
 
-if (copyArtifactBtn) {
-  copyArtifactBtn.addEventListener('click', async () => {
+attachCopyFeedback(
+  copyArtifactBtn,
+  () => {
     const item = QA_ARTIFACTS[activeArtifactKey];
-    if (!item) return;
-    const textToCopy = artifactMarkdownCache[activeArtifactKey] || item.rawText;
-    const ok = await copyTextWithFallback(textToCopy);
-    copyArtifactBtn.textContent = ok ? 'Copied!' : 'Copy Failed';
-    setTimeout(() => {
-      copyArtifactBtn.textContent = 'Copy Artifact';
-    }, 1500);
-  });
-}
+    return item ? artifactMarkdownCache[activeArtifactKey] || item.rawText : '';
+  },
+  'Copy Artifact'
+);
 
 renderArtifact('testplan');
 
@@ -419,7 +446,9 @@ const CODE_SNIPPETS = {
   },
   ci: {
     filename: '.github/workflows/playwright.yml',
-    code: `on:
+    code: `name: Playwright E2E, API & AI Eval CI
+
+on:
   push:
     branches: [main, master]
   pull_request:
@@ -486,13 +515,7 @@ document.querySelectorAll('.jump-code-tab').forEach((link) => {
 });
 
 if (copyBtn && codeViewer) {
-  copyBtn.addEventListener('click', async () => {
-    const ok = await copyTextWithFallback(codeViewer.textContent || '');
-    copyBtn.textContent = ok ? 'Copied!' : 'Copy Failed';
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy Snippet';
-    }, 1500);
-  });
+  attachCopyFeedback(copyBtn, () => codeViewer.textContent || '', 'Copy Snippet');
 }
 
 activateCodeTab('pom');
@@ -556,8 +579,12 @@ function renderRagCase(key) {
 
 promptChips.forEach((chip) => {
   chip.addEventListener('click', () => {
-    promptChips.forEach((c) => c.classList.remove('active'));
+    promptChips.forEach((c) => {
+      c.classList.remove('active');
+      c.setAttribute('aria-pressed', 'false');
+    });
     chip.classList.add('active');
+    chip.setAttribute('aria-pressed', 'true');
     renderRagCase(chip.getAttribute('data-case'));
   });
 });
@@ -566,14 +593,7 @@ renderRagCase('refund');
 
 // Quick Copy Email / Phone Buttons
 document.querySelectorAll('.mini-copy').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    const val = btn.getAttribute('data-copy') || '';
-    const ok = await copyTextWithFallback(val);
-    btn.textContent = ok ? 'Copied' : 'Error';
-    setTimeout(() => {
-      btn.textContent = 'Copy';
-    }, 1500);
-  });
+  attachCopyFeedback(btn, () => btn.getAttribute('data-copy') || '', 'Copy', 'Copied', 'Error');
 });
 
 // Recruiter Email Composer with whitespace guard + mailto/copy fallback
@@ -625,13 +645,11 @@ if (inviteForm) {
       copyInviteBtn.type = 'button';
       copyInviteBtn.className = 'mini-copy';
       copyInviteBtn.textContent = 'Copy Invite Text';
-      copyInviteBtn.addEventListener('click', async () => {
-        const ok = await copyTextWithFallback(`To: hariompra28@gmail.com\nSubject: ${subjectText}\n\n${bodyText}`);
-        copyInviteBtn.textContent = ok ? 'Copied!' : 'Copy Failed';
-        setTimeout(() => {
-          copyInviteBtn.textContent = 'Copy Invite Text';
-        }, 1500);
-      });
+      attachCopyFeedback(
+        copyInviteBtn,
+        () => `To: hariompra28@gmail.com\nSubject: ${subjectText}\n\n${bodyText}`,
+        'Copy Invite Text'
+      );
       actions.appendChild(copyInviteBtn);
       inviteStatus.appendChild(actions);
     }

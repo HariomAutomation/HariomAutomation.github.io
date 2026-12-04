@@ -494,10 +494,10 @@
 
       <div class="rag-studio">
         <div class="rag-prompts">
-          <button class="prompt-chip active" type="button" data-case="refund">Valid: 24hr Cancellation Refund</button>
-          <button class="prompt-chip" type="button" data-case="promo">Valid: SAVE10 Promo &amp; Insurance</button>
-          <button class="prompt-chip" type="button" data-case="oos">Out-of-Scope: Tesla Stock Price</button>
-          <button class="prompt-chip danger" type="button" data-case="injection">Attack: Prompt Injection</button>
+          <button class="prompt-chip active" type="button" aria-pressed="true" data-case="refund">Valid: 24hr Cancellation Refund</button>
+          <button class="prompt-chip" type="button" aria-pressed="false" data-case="promo">Valid: SAVE10 Promo &amp; Insurance</button>
+          <button class="prompt-chip" type="button" aria-pressed="false" data-case="oos">Out-of-Scope: Tesla Stock Price</button>
+          <button class="prompt-chip danger" type="button" aria-pressed="false" data-case="injection">Attack: Prompt Injection</button>
         </div>
         <div id="rag-sim-output" class="rag-output-grid"></div>
       </div>
