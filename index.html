@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hariom Prajapati | QA Automation Engineer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='white'%3EHP%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Portfolio of Hariom Prajapati — QA Automation Engineer specializing in Playwright (TypeScript), REST API, SQL, GitHub Actions CI/CD, and LLM/RAG/Agentic AI QA." />
+  <meta name="description" content="Portfolio of Hariom Prajapati — QA Automation Engineer specializing in Playwright (TypeScript), REST API, SQL, GitHub Actions CI/CD, live test reports, and LLM/RAG/Agentic AI QA." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,13 +20,17 @@
         </span>
       </a>
       <nav class="nav" aria-label="Primary Navigation">
-        <a href="#projects">Case Studies</a>
-        <a href="#framework">Code Studio</a>
-        <a href="#rag-demo">AI QA Demo</a>
+        <a href="#projects">Projects</a>
+        <a href="#qa-artifacts">Artifacts</a>
+        <a href="#skills">Stack</a>
+        <a href="#framework">Architecture</a>
+        <a href="#rag-demo">AI Demo</a>
         <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <a class="btn btn-sm btn-soft" href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">
+          Live Report ↗
+        </a>
         <a class="btn btn-sm btn-primary" href="Hariom_Prajapati_Resume.pdf" download="Hariom_Prajapati_QA_Resume.pdf">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Resume PDF
@@ -47,17 +51,20 @@
           </div>
 
           <h1>
-            Shipping Reliable Software with
-            <span class="gradient-text">Playwright, API &amp; AI QA.</span>
+            QA Automation Engineer
+            <span class="gradient-text">Playwright, API, CI/CD &amp; AI QA.</span>
           </h1>
 
           <p class="hero-lead">
-            Hi, I’m <strong>Hariom Prajapati</strong> — a QA Automation Engineer (<strong>5+ yrs Software QA</strong>, <strong>6.5+ yrs total IT</strong>) who builds scalable <strong>TypeScript POM frameworks</strong>, wires automated quality gates into <strong>GitHub Actions</strong>, and validates <strong>LLM &amp; RAG systems</strong>.
+            Hi, I’m <strong>Hariom Prajapati</strong> (<strong>5+ yrs Software QA</strong>, <strong>6.5+ yrs total IT</strong>). I architect scalable <strong>TypeScript POM frameworks</strong>, deploy <strong>live Playwright HTML reports</strong> via <strong>GitHub Actions</strong>, and validate <strong>REST APIs, SQL &amp; RAG/LLM systems</strong>.
           </p>
 
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="Hariom_Prajapati_Resume.pdf" download="Hariom_Prajapati_QA_Resume.pdf">Download Resume (PDF)</a>
-            <a class="btn btn-soft btn-lg" href="#framework">Inspect Automation Code</a>
+            <a class="btn btn-primary btn-lg" href="#projects">View Projects</a>
+            <a class="btn btn-emerald btn-lg" href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">
+              Live Test Report ↗
+            </a>
+            <a class="btn btn-soft" href="Hariom_Prajapati_Resume.pdf" download="Hariom_Prajapati_QA_Resume.pdf">Download Resume (PDF)</a>
             <a id="github-profile-btn" class="btn btn-outline" href="https://github.com/HariomAutomation" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
@@ -71,16 +78,23 @@
         <aside class="runner-card" aria-label="Interactive Playwright QA Control Center">
           <div class="runner-header">
             <div class="runner-title-group">
-              <span class="runner-badge">CI/CD Live Suite</span>
+              <span class="runner-badge">Live GitHub Actions Pipeline</span>
               <strong>playwright-ts-ai-qa-framework</strong>
             </div>
             <button id="run-suite-btn" class="btn-run" type="button">▶ Replay Suite</button>
           </div>
 
+          <div class="ci-badge-bar">
+            <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions/workflows/playwright.yml" target="_blank" rel="noopener noreferrer" aria-label="Live GitHub Actions CI status">
+              <img src="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions/workflows/playwright.yml/badge.svg" alt="Playwright E2E, API & AI Eval CI Status" height="20" />
+            </a>
+            <span class="ci-schedule-note">Push + Nightly Cron • gh-pages</span>
+          </div>
+
           <div class="runner-progress-wrap">
             <div class="runner-progress-meta">
-              <span id="runner-status-text">All 20 checks passed on Chromium &amp; API</span>
-              <strong id="runner-score">20 / 20</strong>
+              <span id="runner-status-text">All 24 checks passed on Chromium &amp; API</span>
+              <strong id="runner-score">24 / 24</strong>
             </div>
             <div class="progress-track">
               <div id="runner-progress-bar" class="progress-fill" style="width: 100%;"></div>
@@ -101,13 +115,13 @@
 
             <div class="suite-row" data-suite="api">
               <div class="suite-info">
-                <span class="suite-tag api">REST API</span>
+                <span class="suite-tag api">API + UTIL</span>
                 <div>
-                  <strong>car-rental-api.spec.ts</strong>
-                  <small>APIRequestContext, Contracts, 409/400</small>
+                  <strong>car-rental-api + qa-toolkit</strong>
+                  <small>APIRequestContext, 409/400, Boundaries</small>
                 </div>
               </div>
-              <span class="suite-pill pass" id="suite-badge-api">3 Passed</span>
+              <span class="suite-pill pass" id="suite-badge-api">7 Passed</span>
             </div>
 
             <div class="suite-row" data-suite="ai">
@@ -123,8 +137,11 @@
           </div>
 
           <div class="runner-footer">
-            <span>Execution: <strong>5.3s</strong> (4 workers)</span>
-            <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions" target="_blank" rel="noopener noreferrer">GitHub Actions CI ↗</a>
+            <span>Duration: <strong>4.1s</strong> (4 workers)</span>
+            <div class="runner-links">
+              <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Open Live Report ↗</a>
+              <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions" target="_blank" rel="noopener noreferrer">CI Runs ↗</a>
+            </div>
           </div>
         </aside>
       </div>
@@ -154,114 +171,306 @@
       </div>
     </section>
 
-    <!-- CAPABILITIES -->
-    <section class="section container" id="skills">
-      <div class="section-head">
-        <span class="eyebrow">Capabilities</span>
-        <h2>Full-Stack Quality Engineering Stack</h2>
-        <p>Blending battle-tested UI/API/DB automation with modern LLM, RAG, and Agentic AI testing workflows.</p>
-      </div>
-      <div class="cap-grid">
-        <div class="cap-card">
-          <div class="cap-icon indigo" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>Playwright &amp; Framework Design</h3>
-          <p>TypeScript, Page Object Model (POM), Custom Fixtures, Data-Driven &amp; BDD Testing, Cross-Browser Parallel Execution, Foundational Selenium (Java).</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon teal" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
-          </div>
-          <h3>REST API &amp; SQL Backend QA</h3>
-          <p>Playwright <code>APIRequestContext</code>, Postman, Contract &amp; Payload Validation, MySQL &amp; SQL Server data integrity queries.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon emerald" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-          </div>
-          <h3>CI/CD &amp; Shift-Left Delivery</h3>
-          <p>GitHub Actions automated quality gates, HTML &amp; trace diagnostics, Agile sprint planning, JIRA defect triage &amp; root-cause tracking.</p>
-        </div>
-        <div class="cap-card">
-          <div class="cap-icon amber" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
-          </div>
-          <h3>LLM, RAG &amp; Agentic AI QA</h3>
-          <p>RAG-grounded spec test design, citation &amp; hallucination checks, prompt-injection guardrail testing, and Playwright MCP workflows.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CASE STUDIES -->
+    <!-- FEATURED PROJECTS (CASE STUDIES: PROBLEM -> ARCHITECTURE -> TECH STACK -> LIVE LINKS) -->
     <section class="section container" id="projects">
       <div class="section-head">
-        <span class="eyebrow">Selected Work</span>
-        <h2>Enterprise Projects &amp; Open-Source Showcase</h2>
-        <p>Structured impact across Mobility, Trade-Finance Banking, Property Tech, and Open-Source QA Architecture.</p>
+        <span class="eyebrow">Featured Case Studies</span>
+        <h2>Engineering Rigor: Problem → Architecture → Live Proof</h2>
+        <p>Inspect working repositories, live Playwright HTML test reports, and enterprise delivery impact in one click.</p>
       </div>
 
       <div class="case-grid">
-        <article class="case-card">
-          <div class="case-top">
-            <span class="domain-tag mobility">Mobility • Car Rental</span>
-            <span class="impact-chip">65% Faster Regression</span>
-          </div>
-          <h3>Car Rental System — E2E Automation Framework</h3>
-          <p>Architected a Playwright + TypeScript POM framework from scratch automating 80+ core booking, fare calculation, payment, and fleet flows—wired into GitHub Actions CI with API &amp; SQL verification.</p>
-          <div class="tech-pills"><span>Playwright</span><span>TypeScript</span><span>APIRequestContext</span><span>SQL</span><span>GitHub Actions</span></div>
-        </article>
-
-        <article class="case-card">
-          <div class="case-top">
-            <span class="domain-tag fintech">FinTech • Federal Bank</span>
-            <span class="impact-chip">50% Effort Reduced</span>
-          </div>
-          <h3>Letter of Credit (LC) Compliance Platform</h3>
-          <p>Led test strategy, design reviews, and automated Playwright regression suites covering LC creation, amendments, document verification, and settlement validation against strict regulatory criteria.</p>
-          <div class="tech-pills"><span>Playwright</span><span>Trade Finance</span><span>REST API</span><span>SQL Integrity</span></div>
-        </article>
-
-        <article class="case-card">
-          <div class="case-top">
-            <span class="domain-tag proptech">PropTech • RealPage</span>
-            <span class="impact-chip">200+ Test Scenarios</span>
-          </div>
-          <h3>RealPage — Property Listing &amp; Management</h3>
-          <p>Built multi-viewport Playwright regression coverage across search, listings, agent onboarding, and scheduling; leveraged LLM &amp; RAG-grounded QA workflows to expand edge-case coverage.</p>
-          <div class="tech-pills"><span>Responsive Web</span><span>BDD / Data-Driven</span><span>LLM &amp; RAG QA</span><span>JIRA / TestLink</span></div>
-        </article>
-
         <article class="case-card featured-case">
           <div class="case-top">
-            <span class="domain-tag opensource">Open Source • Live CI</span>
-            <span class="impact-chip success">20 / 20 Passing</span>
+            <span class="domain-tag mobility">1. E2E Framework • Mobility</span>
+            <span class="impact-chip success">24/24 Passing • Live Report</span>
           </div>
-          <h3>Playwright TS + RAG/LLM QA Evaluation Suite</h3>
-          <p>Public GitHub showcase combining TypeScript POM UI tests, API schema contracts, RAG citation faithfulness checks, prompt-injection security tests, and documented Playwright MCP agent workflows.</p>
-          <div class="tech-pills"><span>POM + Fixtures</span><span>RAG Evals</span><span>Guardrails</span><span>Playwright MCP</span></div>
+          <h3>Playwright TS E2E Automation &amp; Car Rental Suite</h3>
+          <dl class="case-study-dl">
+            <div>
+              <dt>Problem</dt>
+              <dd>Manual regression across vehicle filters, dynamic fare rules, promos, and mobile checkout took hours per release and lacked continuous CI visibility.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Built a modular TypeScript Page Object Model (<code>BasePage</code>, <code>CarRentalPage</code>), custom fixtures, JSON data-driven runs, parallel workers, failure trace/video capture, and nightly GitHub Actions deploying live HTML reports to <code>gh-pages</code>. Applied at Enixo to automate <strong>80+ workflows</strong> and cut regression time by <strong>65%</strong>.</dd>
+            </div>
+          </dl>
+          <div class="tech-pills"><span>Playwright</span><span>TypeScript</span><span>POM + Fixtures</span><span>GitHub Actions</span><span>gh-pages Report</span></div>
           <div class="case-links">
-            <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
-            <a href="#framework">Inspect Code Below ↓</a>
+            <a class="link-pill primary" href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Live HTML Report ↗</a>
+            <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            <a href="#framework">Execution Video ↓</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="domain-tag fintech">2. API &amp; AI Evals • FinTech</span>
+            <span class="impact-chip">50% Banking Effort Saved</span>
+          </div>
+          <h3>REST API Contract, SQL &amp; RAG/LLM Validation Suite</h3>
+          <dl class="case-study-dl">
+            <div>
+              <dt>Problem</dt>
+              <dd>UI-only checks miss server-side fare/settlement math bugs, HTTP <code>409</code>/<code>400</code> validation gaps, SQL persistence errors, and LLM hallucinations or prompt injections.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Implemented Playwright <code>APIRequestContext</code> schema contracts, state persistence checks, negative boundary assertions, and RAG citation faithfulness + guardrail evals. Applied across <strong>Federal Bank Letter of Credit (LC)</strong> &amp; <strong>DriveNow Car Rental</strong> APIs.</dd>
+            </div>
+          </dl>
+          <div class="tech-pills"><span>APIRequestContext</span><span>Postman</span><span>SQL Integrity</span><span>RAG Evals</span><span>Guardrails</span></div>
+          <div class="case-links">
+            <a class="link-pill" href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Live API/AI Report ↗</a>
+            <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/blob/main/tests/api/car-rental-api.spec.ts" target="_blank" rel="noopener noreferrer">API Spec ↗</a>
+            <a href="https://github.com/HariomAutomation/drivenow-car-rental" target="_blank" rel="noopener noreferrer">DriveNow Target App ↗</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="domain-tag proptech">3. QA Strategy • PropTech</span>
+            <span class="impact-chip">200+ Scenarios • RealPage</span>
+          </div>
+          <h3>Manual QA Strategy, Bug Reports &amp; Edge-Case Matrix</h3>
+          <dl class="case-study-dl">
+            <div>
+              <dt>Problem</dt>
+              <dd>Automation scripts without structured shift-left test plans and crisp defect logs miss boundary conditions and slow down developer triage.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Authored risk-based Sprint Test Plans, JIRA Bug Reports with captured HTTP payloads &amp; RCA, and Edge-Case Boundary Matrices across <strong>200+ TestLink scenarios</strong> and <strong>RealPage</strong> multi-viewport sprints—augmented with LLM &amp; RAG-grounded spec reviews.</dd>
+            </div>
+          </dl>
+          <div class="tech-pills"><span>Test Planning</span><span>TestLink</span><span>JIRA RCA</span><span>Boundary Matrix</span><span>LLM &amp; RAG QA</span></div>
+          <div class="case-links">
+            <a class="link-pill" href="#qa-artifacts">Read Artifacts Below ↓</a>
+            <a href="artifacts/test-plan.md" download="Hariom_Sprint_Test_Plan.md">Test Plan (.md) ↓</a>
+            <a href="artifacts/bug-report.md" download="Hariom_BUG-204_Report.md">Bug Report (.md) ↓</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-top">
+            <span class="domain-tag opensource">4. Custom QA Tool • CLI</span>
+            <span class="impact-chip">Zero-Dep TypeScript</span>
+          </div>
+          <h3>Custom QA Utility: Test Data &amp; Report Summary CLI</h3>
+          <dl class="case-study-dl">
+            <div>
+              <dt>Problem</dt>
+              <dd>Hand-crafting valid/boundary/negative JSON payloads and parsing raw Playwright CI JSON reports manually slowed down sprint debugging.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Built <code>qaToolkit.ts</code> &amp; <code>qaToolkitCli.ts</code> to generate deterministic boundary payloads (<code>days: 0/1/30/31</code>, blank inputs, <code>409</code> states) and summarize <code>results.json</code> into Markdown tables right inside GitHub Actions Job Summaries.</dd>
+            </div>
+          </dl>
+          <div class="tech-pills"><span>TypeScript</span><span>Node.js CLI</span><span>JSON Reporter</span><span>Synthetic Data</span></div>
+          <div class="case-links">
+            <a class="link-pill" href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/blob/main/src/utils/qaToolkit.ts" target="_blank" rel="noopener noreferrer">View qaToolkit.ts ↗</a>
+            <a href="#framework" class="jump-code-tab" data-target-tab="toolkit">Inspect Tool Code ↓</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- CODE STUDIO -->
-    <section class="section container" id="framework">
+    <!-- MANUAL QA & TEST STRATEGY ARTIFACTS -->
+    <section class="section container" id="qa-artifacts">
       <div class="section-head">
-        <span class="eyebrow">Code Studio</span>
-        <h2>Inside the TypeScript Automation Architecture</h2>
-        <p>Switch tabs below to inspect real implementation code from <code>playwright-ts-ai-qa-framework</code>.</p>
+        <span class="eyebrow">Manual QA &amp; Test Strategy</span>
+        <h2>Downloadable Test Plan, Bug Report &amp; Edge-Case Matrix</h2>
+        <p>Recruiters &amp; QA leads can inspect and download real structured artifacts backing the automation suite.</p>
       </div>
 
+      <div class="artifact-shell">
+        <div class="artifact-tabs" role="tablist" aria-label="QA Strategy Artifact Tabs">
+          <button class="artifact-tab active" role="tab" aria-selected="true" data-artifact="testplan">1. Sprint Test Plan</button>
+          <button class="artifact-tab" role="tab" aria-selected="false" data-artifact="bugreport">2. Bug Report (BUG-204)</button>
+          <button class="artifact-tab" role="tab" aria-selected="false" data-artifact="matrix">3. Edge-Case Test Matrix</button>
+        </div>
+        <div class="artifact-meta">
+          <span id="artifact-filename" class="mono-path">artifacts/test-plan.md</span>
+          <div class="artifact-actions">
+            <button id="copy-artifact-btn" class="btn-copy" type="button">Copy Artifact</button>
+            <a id="download-artifact-btn" class="btn btn-sm btn-primary" href="artifacts/test-plan.md" download="Hariom_Sprint_Test_Plan.md">Download .md ↓</a>
+          </div>
+        </div>
+        <div id="artifact-viewer" class="artifact-body"></div>
+      </div>
+    </section>
+
+    <!-- GROUPED TECH STACK -->
+    <section class="section container" id="skills">
+      <div class="section-head">
+        <span class="eyebrow">Grouped Tech Stack</span>
+        <h2>Full-Stack Quality Engineering Capabilities</h2>
+        <p>Organized by engineering discipline—combining deterministic UI/API/SQL automation with modern LLM, RAG, and Agentic AI QA.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon indigo" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>UI Automation</h3>
+          </div>
+          <ul class="stack-list">
+            <li>Playwright (TypeScript)</li>
+            <li>Page Object Model (POM) &amp; Custom Fixtures</li>
+            <li>Cross-Browser &amp; Mobile Viewports (390px)</li>
+            <li>Foundational: Selenium WebDriver (Java)</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+            </span>
+            <h3>API &amp; Database QA</h3>
+          </div>
+          <ul class="stack-list">
+            <li>Playwright <code>APIRequestContext</code></li>
+            <li>Postman &amp; REST Contract Validation</li>
+            <li>Negative / Boundary &amp; Status Code Checks</li>
+            <li>MySQL &amp; SQL Server Data Integrity Queries</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon emerald" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <h3>Languages</h3>
+          </div>
+          <ul class="stack-list">
+            <li>TypeScript (Strict Mode)</li>
+            <li>JavaScript (ES2022 / Node.js)</li>
+            <li>SQL (Joins, Validation &amp; Test Data)</li>
+            <li>Core Java</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon indigo" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </span>
+            <h3>CI/CD &amp; DevOps</h3>
+          </div>
+          <ul class="stack-list">
+            <li>GitHub Actions Quality Gates (Push + Nightly Cron)</li>
+            <li>Automated HTML Report Deploy to <code>gh-pages</code></li>
+            <li>Trace, Screenshot &amp; Video Failure Diagnostics</li>
+            <li>Git &amp; GitHub Workflows</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon teal" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <h3>Testing Practices</h3>
+          </div>
+          <ul class="stack-list">
+            <li>E2E, Smoke/Sanity &amp; Regression Suites</li>
+            <li>Data-Driven &amp; BDD Test Design</li>
+            <li>Shift-Left Test Planning &amp; Design Reviews</li>
+            <li>JIRA Defect Triage, RCA &amp; TestLink</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <div class="stack-head">
+            <span class="cap-icon amber" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+            </span>
+            <h3>AI, LLM &amp; Agentic QA</h3>
+          </div>
+          <ul class="stack-list">
+            <li>RAG Citation &amp; Groundedness Verification</li>
+            <li>Hallucination Refusal &amp; Prompt-Injection Guardrails</li>
+            <li>Agentic AI &amp; Playwright MCP Workflows</li>
+            <li>Synthetic Boundary Test Data Generation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE SNAPSHOT, EXECUTION VIDEO & CODE STUDIO -->
+    <section class="section container" id="framework">
+      <div class="section-head">
+        <span class="eyebrow">Architecture, Video &amp; Code Studio</span>
+        <h2>Inside the Automation Framework &amp; Live CI Pipeline</h2>
+        <p>Inspect the folder architecture, watch a real headless Playwright run, or open the deployed interactive HTML report.</p>
+      </div>
+
+      <!-- ARCHITECTURE + REAL VIDEO ROW -->
+      <div class="arch-video-grid">
+        <div class="arch-card">
+          <div class="arch-card-head">
+            <span class="arch-badge">Architecture Snapshot</span>
+            <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Live Report ↗</a>
+          </div>
+
+          <div class="arch-flow" aria-label="Framework execution flow">
+            <span class="flow-node">tests/ (ui, api, ai-eval)</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">src/pages/ (POM)</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">src/fixtures/</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node">src/utils/ (Contracts + CLI)</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node highlight">.github/workflows/ → gh-pages Report</span>
+          </div>
+
+          <pre class="arch-tree"><code>playwright-ts-ai-qa-framework/
+├── .github/workflows/playwright.yml  # Push + cron -&gt; gh-pages
+├── demo-app/server.mjs               # Car Rental + RAG sandbox
+├── docs/PLAYWRIGHT_MCP_WORKFLOW.md   # Agentic Playwright MCP
+├── src/
+│   ├── data/                         # JSON &amp; RAG eval datasets
+│   ├── fixtures/testFixtures.ts      # Custom POM fixtures
+│   ├── pages/                        # BasePage + CarRentalPage
+│   └── utils/
+│       ├── contractValidator.ts      # Schema &amp; RAG checks
+│       └── qaToolkit.ts / Cli.ts     # Generator &amp; CLI summary
+└── tests/
+    ├── ui/car-rental-e2e.spec.ts     # 7 UI E2E &amp; 390px specs
+    ├── api/                          # 7 API &amp; qaToolkit specs
+    └── ai-eval/rag-evaluation.spec.ts # 10 RAG &amp; guardrail specs</code></pre>
+        </div>
+
+        <div class="video-card">
+          <div class="arch-card-head">
+            <span class="arch-badge video">Real Headless Execution (12.6s)</span>
+            <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Inspect Full HTML Report ↗</a>
+          </div>
+          <video class="demo-video" controls muted playsinline preload="metadata" poster="assets/playwright-demo-poster.png">
+            <source src="assets/playwright-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+          <p class="video-caption">
+            Captured directly from Playwright running against <code>demo-app/server.mjs</code>: fleet filtering → SUV selection → <code>SAVE10</code> promo fare calculation → booking confirmation → RAG citation &amp; prompt-injection block.
+          </p>
+        </div>
+      </div>
+
+      <!-- CODE STUDIO -->
       <div class="studio-shell">
         <div class="studio-tabs" role="tablist" aria-label="Framework Code Tabs">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pom">CarRentalPage.ts (POM)</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="api">car-rental-api.spec.ts</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="rag">rag-evaluation.spec.ts</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="ci">playwright.yml (CI)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="toolkit">qaToolkit.ts (CLI Tool)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="ci">playwright.yml (CI + gh-pages)</button>
         </div>
         <div class="studio-meta">
           <span id="code-filename" class="mono-path">src/pages/CarRentalPage.ts</span>
@@ -283,7 +492,7 @@
         <div class="rag-prompts">
           <button class="prompt-chip active" type="button" data-case="refund">Valid: 24hr Cancellation Refund</button>
           <button class="prompt-chip" type="button" data-case="promo">Valid: SAVE10 Promo &amp; Insurance</button>
-          <button class="prompt-chip" type="button" data-case="oos">Out-of-Scope: Tokyo Weather</button>
+          <button class="prompt-chip" type="button" data-case="oos">Out-of-Scope: Tesla Stock Price</button>
           <button class="prompt-chip danger" type="button" data-case="injection">Attack: Prompt Injection</button>
         </div>
         <div id="rag-sim-output" class="rag-output-grid"></div>
@@ -306,7 +515,7 @@
             </div>
             <span class="tl-period">Dec 2022 – Present</span>
           </div>
-          <p>Owned Playwright (TypeScript) framework architecture, GitHub Actions CI integration, REST API &amp; SQL validation, and AI-augmented testing across Car Rental, Federal Bank (LC), and RealPage projects.</p>
+          <p>Owned Playwright (TypeScript) framework architecture, GitHub Actions CI integration, REST API &amp; SQL validation, and AI-augmented testing (LLM, RAG &amp; Agentic AI / MCP workflows) across Car Rental, Federal Bank (LC), and RealPage projects.</p>
         </div>
 
         <div class="tl-card">
@@ -371,6 +580,7 @@
               <div class="profile-links">
                 <a href="https://www.linkedin.com/in/hariom-prajapati-255186295" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                 <a href="https://github.com/HariomAutomation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Live Report ↗</a>
               </div>
             </div>
           </div>
@@ -399,7 +609,10 @@
 
   <footer class="footer container">
     <span>© 2026 Hariom Prajapati • QA Automation Engineer (Playwright, API, SQL, CI/CD &amp; AI QA)</span>
-    <a href="Hariom_Prajapati_Resume.pdf" download="Hariom_Prajapati_QA_Resume.pdf">Download Resume PDF</a>
+    <div class="footer-links">
+      <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Live Playwright Report</a>
+      <a href="Hariom_Prajapati_Resume.pdf" download="Hariom_Prajapati_QA_Resume.pdf">Download Resume PDF</a>
+    </div>
   </footer>
 
   <script src="app.js"></script>
