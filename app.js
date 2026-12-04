@@ -270,7 +270,21 @@ const artifactFilename = document.getElementById('artifact-filename');
 const downloadArtifactBtn = document.getElementById('download-artifact-btn');
 const copyArtifactBtn = document.getElementById('copy-artifact-btn');
 const artifactTabs = document.querySelectorAll('.artifact-tab');
+const artifactMarkdownCache = {};
 let activeArtifactKey = 'testplan';
+
+async function preloadArtifactMarkdown(key) {
+  const item = QA_ARTIFACTS[key];
+  if (!item || artifactMarkdownCache[key]) return;
+  try {
+    const res = await fetch(item.filename);
+    if (res.ok) {
+      artifactMarkdownCache[key] = await res.text();
+    }
+  } catch {
+    // Offline / file:// fallback uses embedded rawText
+  }
+}
 
 function renderArtifact(key) {
   const item = QA_ARTIFACTS[key];
@@ -280,6 +294,7 @@ function renderArtifact(key) {
   downloadArtifactBtn.setAttribute('href', item.filename);
   downloadArtifactBtn.setAttribute('download', item.downloadName);
   artifactViewer.innerHTML = item.html;
+  preloadArtifactMarkdown(key);
 }
 
 artifactTabs.forEach((tab) => {
@@ -294,19 +309,15 @@ artifactTabs.forEach((tab) => {
   });
 });
 
+Object.keys(QA_ARTIFACTS).forEach((key) => {
+  preloadArtifactMarkdown(key);
+});
+
 if (copyArtifactBtn) {
   copyArtifactBtn.addEventListener('click', async () => {
     const item = QA_ARTIFACTS[activeArtifactKey];
     if (!item) return;
-    let textToCopy = item.rawText;
-    try {
-      const res = await fetch(item.filename);
-      if (res.ok) {
-        textToCopy = await res.text();
-      }
-    } catch {
-      // Offline / file:// fallback uses embedded rawText
-    }
+    const textToCopy = artifactMarkdownCache[activeArtifactKey] || item.rawText;
     const ok = await copyTextWithFallback(textToCopy);
     copyArtifactBtn.textContent = ok ? 'Copied!' : 'Copy Failed';
     setTimeout(() => {
