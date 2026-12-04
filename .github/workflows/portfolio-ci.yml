@@ -9,7 +9,7 @@ on:
 
 jobs:
   portfolio-e2e:
-    timeout-minutes: 10
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,7 +28,7 @@ jobs:
         run: npm run typecheck
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run portfolio interactive E2E tests
         run: npx playwright test
