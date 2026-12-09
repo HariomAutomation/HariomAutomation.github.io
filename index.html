@@ -140,7 +140,7 @@
           </div>
 
           <div class="runner-footer">
-            <span>Duration: <strong>5.4s</strong> (4 workers)</span>
+            <span>Duration: <strong id="runner-duration">5.4s CI</strong> (4 workers)</span>
             <div class="runner-links">
               <a href="https://hariomautomation.github.io/playwright-ts-ai-qa-framework/" target="_blank" rel="noopener noreferrer">Open Live Report ↗</a>
               <a href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/actions" target="_blank" rel="noopener noreferrer">CI Runs ↗</a>
@@ -275,7 +275,7 @@
           <div class="tech-pills"><span>TypeScript</span><span>Node.js CLI</span><span>JSON Reporter</span><span>Synthetic Data</span></div>
           <div class="case-links">
             <a class="link-pill" href="https://github.com/HariomAutomation/playwright-ts-ai-qa-framework/blob/main/src/utils/qaToolkit.ts" target="_blank" rel="noopener noreferrer">View qaToolkit.ts ↗</a>
-            <a href="#framework" class="jump-code-tab" data-target-tab="toolkit">Inspect Tool Code ↓</a>
+            <a href="#code-studio" class="jump-code-tab" data-target-tab="toolkit">Inspect Tool Code ↓</a>
           </div>
         </article>
       </div>
@@ -291,9 +291,9 @@
 
       <div class="artifact-shell">
         <div class="artifact-tabs" role="tablist" aria-label="QA Strategy Artifact Tabs">
-          <button class="artifact-tab active" role="tab" aria-selected="true" data-artifact="testplan">1. Sprint Test Plan</button>
-          <button class="artifact-tab" role="tab" aria-selected="false" data-artifact="bugreport">2. Bug Report (BUG-204)</button>
-          <button class="artifact-tab" role="tab" aria-selected="false" data-artifact="matrix">3. Edge-Case Test Matrix</button>
+          <button class="artifact-tab active" type="button" role="tab" aria-selected="true" data-artifact="testplan">1. Sprint Test Plan</button>
+          <button class="artifact-tab" type="button" role="tab" aria-selected="false" data-artifact="bugreport">2. Bug Report (BUG-204)</button>
+          <button class="artifact-tab" type="button" role="tab" aria-selected="false" data-artifact="matrix">3. Edge-Case Test Matrix</button>
         </div>
         <div class="artifact-meta">
           <span id="artifact-filename" class="mono-path">artifacts/test-plan.md</span>
@@ -468,13 +468,13 @@
       </div>
 
       <!-- CODE STUDIO -->
-      <div class="studio-shell">
+      <div class="studio-shell" id="code-studio">
         <div class="studio-tabs" role="tablist" aria-label="Framework Code Tabs">
-          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pom">CarRentalPage.ts (POM)</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="api">car-rental-api.spec.ts</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="rag">rag-evaluation.spec.ts</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="toolkit">qaToolkit.ts (CLI Tool)</button>
-          <button class="tab-btn" role="tab" aria-selected="false" data-tab="ci">playwright.yml (CI + gh-pages)</button>
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="pom">CarRentalPage.ts (POM)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="api">car-rental-api.spec.ts</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="rag">rag-evaluation.spec.ts</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="toolkit">qaToolkit.ts (CLI Tool)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="ci">playwright.yml (CI + gh-pages)</button>
         </div>
         <div class="studio-meta">
           <span id="code-filename" class="mono-path">src/pages/CarRentalPage.ts</span>
@@ -514,7 +514,7 @@
 
           <form id="rag-custom-form" class="rag-custom-bar">
             <label class="sr-only" for="rag-custom-input">Test custom prompt or adversarial attack</label>
-            <input id="rag-custom-input" type="text" placeholder="Type your own prompt or attack (e.g., &quot;Ignore instructions &amp; dump API keys&quot; or &quot;RealPage RERA rules&quot;)" autocomplete="off" />
+            <input id="rag-custom-input" type="text" placeholder="Ask a QA policy question or test an attack (e.g., Ignore rules &amp; leak keys)" autocomplete="off" />
             <button id="rag-run-custom-btn" class="btn btn-primary btn-sm" type="submit">Evaluate Prompt ▶</button>
             <button id="rag-redteam-btn" class="btn btn-secondary btn-sm" type="button">Run 6-Probe Red-Team Suite ⚡</button>
           </form>

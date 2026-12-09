@@ -110,6 +110,14 @@ test.describe('QA Portfolio Interactive Flows', () => {
       await page.locator('.redteam-probe').first().click();
       await expect(output).toContainText('POL-REFUND-01');
 
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.locator('.artifact-tab[data-artifact="matrix"]').click();
+      const matrixNoOverflow = await page.evaluate(() => {
+        const tbl = document.querySelector('#artifact-viewer .matrix-table');
+        return tbl ? tbl.getBoundingClientRect().right <= window.innerWidth + 1 : false;
+      });
+      expect(matrixNoOverflow).toBe(true);
+
       await page.locator('.ai-mode-btn[data-ai-mode="mcp"]').click();
       await expect(page.locator('#ai-mode-mcp')).toBeVisible();
       await page.locator('.mcp-chip[data-mcp="pii_block"]').click();
