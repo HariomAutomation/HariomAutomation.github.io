@@ -1516,6 +1516,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-radius: 9px;
   padding: 9px 11px;
   min-width: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.redteam-probe.selected {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.rag-panel-full {
+  grid-column: 1 / -1;
 }
 
 .redteam-probe.fail { border-left-color: var(--red); }
@@ -1907,6 +1919,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   }
   .trace-step-detail {
     text-align: left;
+  }
+  .gen-table-wrap .matrix-table thead {
+    display: none;
+  }
+  .gen-table-wrap .matrix-table,
+  .gen-table-wrap .matrix-table tbody,
+  .gen-table-wrap .matrix-table tr,
+  .gen-table-wrap .matrix-table td {
+    display: block;
+    width: 100%;
+  }
+  .gen-table-wrap .matrix-table tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: var(--surface);
+  }
+  .gen-table-wrap .matrix-table td {
+    border-bottom: none;
+    padding: 3px 0;
+    font-size: 0.8rem;
+    word-break: break-word;
+  }
+  .gen-table-wrap .matrix-table td::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+    color: var(--subtle);
   }
   .container {
     padding: 0 14px;

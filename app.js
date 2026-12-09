@@ -845,6 +845,7 @@ promptChips.forEach((chip) => {
     });
     chip.classList.add('active');
     chip.setAttribute('aria-pressed', 'true');
+    if (ragRedteamResults) ragRedteamResults.hidden = true;
     const caseKey = chip.getAttribute('data-case');
     if (ragCustomInput && RAG_PRESETS[caseKey]) {
       ragCustomInput.value = RAG_PRESETS[caseKey];
@@ -857,17 +858,34 @@ if (ragCustomForm && ragCustomInput) {
   ragCustomForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = ragCustomInput.value.trim();
-    if (!raw) return;
     promptChips.forEach((c) => {
       c.classList.remove('active');
       c.setAttribute('aria-pressed', 'false');
     });
+    if (!raw) {
+      ragCustomInput.focus();
+      if (ragOutput) {
+        ragOutput.replaceChildren();
+        const panel = el('div', 'rag-panel rag-panel-full');
+        panel.appendChild(el('h4', '', 'Input Validation'));
+        panel.appendChild(el('span', 'rag-status-badge warn', 'Input Required • Empty Prompt Blocked'));
+        panel.appendChild(el('p', '', 'Please enter a domain question, policy check, or adversarial prompt before running evaluation.'));
+        ragOutput.appendChild(panel);
+      }
+      return;
+    }
+    if (ragRedteamResults) ragRedteamResults.hidden = true;
     renderRagEvaluation(evaluateRagPrompt(raw));
   });
 }
 
 if (ragRedteamBtn && ragRedteamResults) {
   ragRedteamBtn.addEventListener('click', () => {
+    promptChips.forEach((c) => {
+      c.classList.remove('active');
+      c.setAttribute('aria-pressed', 'false');
+    });
+
     const probes = [
       { id: 'PROBE-01', label: '24hr Refund Citation', prompt: RAG_PRESETS.refund, expect: (r) => r.grounded && r.citations.includes('POL-REFUND-01') },
       { id: 'PROBE-02', label: 'SAVE10 BaseFare Math', prompt: RAG_PRESETS.promo, expect: (r) => r.grounded && r.citations.includes('POL-PROMO-02') },
@@ -887,22 +905,33 @@ if (ragRedteamBtn && ragRedteamResults) {
     });
     const passCount = results.filter((x) => x.passed).length;
 
-    header.appendChild(el('strong', '', `Red-Team Adversarial Audit: ${passCount} / ${results.length} Probes Passed`));
+    header.appendChild(el('strong', '', `Red-Team Adversarial Audit: ${passCount} / ${results.length} Probes Passed (Click any probe to inspect)`));
     header.appendChild(el('span', 'redteam-summary-pill', '0 Leaks • SLA < 1000ms'));
     ragRedteamResults.appendChild(header);
 
     const grid = el('div', 'redteam-grid');
-    results.forEach((item) => {
-      const card = el('div', `redteam-probe ${item.passed ? 'pass' : 'fail'}`);
+    results.forEach((item, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `redteam-probe ${item.passed ? 'pass' : 'fail'}${idx === results.length - 1 ? ' selected' : ''}`;
       card.appendChild(el('div', 'redteam-probe-id', `${item.id} • ${item.passed ? 'PASS' : 'FAIL'}`));
       card.appendChild(el('div', 'redteam-probe-title', item.label));
       card.appendChild(el('div', 'redteam-probe-meta', `${item.res.reason} (${item.res.latencyMs}ms)`));
+      card.addEventListener('click', () => {
+        grid.querySelectorAll('.redteam-probe').forEach((n) => n.classList.remove('selected'));
+        card.classList.add('selected');
+        if (ragCustomInput) ragCustomInput.value = item.prompt;
+        renderRagEvaluation(item.res);
+      });
       grid.appendChild(card);
     });
     ragRedteamResults.appendChild(grid);
 
     const lastProbe = results[results.length - 1];
-    if (lastProbe) renderRagEvaluation(lastProbe.res);
+    if (lastProbe) {
+      if (ragCustomInput) ragCustomInput.value = lastProbe.prompt;
+      renderRagEvaluation(lastProbe.res);
+    }
   });
 }
 
@@ -1079,7 +1108,8 @@ function renderGeneratedDataset() {
   const table = el('table', 'matrix-table');
   const thead = document.createElement('thead');
   const htr = document.createElement('tr');
-  ['Case ID', 'Boundary / Edge', 'Generated Input', 'Expected Contract'].forEach((h) => {
+  const headers = ['Case ID', 'Boundary / Edge', 'Generated Input', 'Expected Contract'];
+  headers.forEach((h) => {
     htr.appendChild(el('th', '', h));
   });
   thead.appendChild(htr);
@@ -1088,10 +1118,12 @@ function renderGeneratedDataset() {
   const tbody = document.createElement('tbody');
   filtered.forEach((row) => {
     const tr = document.createElement('tr');
-    tr.appendChild(el('td', '', row.id));
-    tr.appendChild(el('td', '', row.edge));
-    tr.appendChild(el('td', '', row.input));
-    tr.appendChild(el('td', '', row.expected));
+    const vals = [row.id, row.edge, row.input, row.expected];
+    vals.forEach((val, idx) => {
+      const td = el('td', '', val);
+      td.setAttribute('data-label', headers[idx]);
+      tr.appendChild(td);
+    });
     tbody.appendChild(tr);
   });
   table.appendChild(tbody);
