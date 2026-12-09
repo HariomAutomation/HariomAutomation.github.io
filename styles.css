@@ -1313,13 +1313,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: 0.15s ease;
 }
 
 .ai-mode-btn.active {
   background: var(--text);
   border-color: var(--text);
-  color: #fff;
+  color: #ffffff;
 }
 
 .ai-kpi-strip {
@@ -1468,6 +1467,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: 0.76rem;
   line-height: 1.5;
   overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
   max-height: 220px;
 }
 
