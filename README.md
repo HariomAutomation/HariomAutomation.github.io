@@ -1,6 +1,6 @@
 # Hariom Prajapati — QA Automation Portfolio
 
-Static portfolio web app showcasing Playwright (TypeScript), REST API contracts, SQL validation, GitHub Actions CI/CD, live Playwright HTML test reports, manual QA strategy artifacts, a custom TypeScript QA utility, and LLM/RAG/Agentic AI QA.
+Static portfolio web app showcasing Playwright (TypeScript), Python, REST API contracts, SQL validation, GitHub Actions & Jenkins CI/CD, AWS, Docker, live Playwright HTML test reports, manual QA strategy artifacts, and a custom TypeScript QA utility.
 
 - **Live Portfolio:** [https://hariomautomation.github.io/](https://hariomautomation.github.io/)
 - **Live Playwright HTML Report:** [https://hariomautomation.github.io/playwright-ts-ai-qa-framework/](https://hariomautomation.github.io/playwright-ts-ai-qa-framework/)
